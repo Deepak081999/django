@@ -1,0 +1,31 @@
+/* Tweet App Custom Styles */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Custom navbar styling */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Card enhancements */
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Button hover effects */
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom text colors */
+.text-primary {
+    color: #1da1f2 !important;
+}

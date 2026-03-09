@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-8">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary">
+                Search Results
+                {% if query %}
+                for "{{ query }}"
+                {% endif %}
+            </h1>
+
+            <a href="{% url 'tweet_create' %}" class="btn btn-primary">
+                Create New Tweet
+            </a>
+        </div>
+
+        {% for tweet in tweets %}
+
+        <div class="card shadow mb-3">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-start">
+
+                    <div class="flex-grow-1">
+
+                        <h5 class="card-title text-primary">
+                            {{ tweet.user.username }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ tweet.content }}
+                        </p>
+
+                        {% if tweet.photo %}
+                        <img src="{{ tweet.photo.url }}"
+                            alt="Tweet photo"
+                            class="img-fluid rounded mb-2"
+                            style="max-width:100px;">
+                        {% endif %}
+
+                        <small class="text-muted">
+                            Posted on {{ tweet.created_at|date:"M d, Y H:i" }}
+                        </small>
+
+                    </div>
+
+                    {% if tweet.user == request.user %}
+
+                    <div class="ms-3">
+
+                        <a href="{% url 'tweet_edit' tweet.id %}"
+                            class="btn btn-sm btn-outline-secondary">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'tweet_delete' tweet.id %}"
+                            class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="card shadow">
+            <div class="card-body text-center">
+
+                <p class="card-text">
+                    {% if query %}
+                    No tweets found for "{{ query }}".
+                    {% else %}
+                    No tweets available.
+                    {% endif %}
+                    <a href="{% url 'tweet_create' %}">
+                        Create the first one!
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

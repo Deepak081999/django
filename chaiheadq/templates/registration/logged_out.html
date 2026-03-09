@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>You have been logged out</h2>
+    <p>Thank you for using ChaiHeadQ. You have been successfully logged out.</p>
+    <a href="{% url 'login' %}">Login again</a>
+</div>
+{% endblock %}
